@@ -1,0 +1,36 @@
+import { useEffect, useRef, useState } from 'react';
+import './App.css'
+
+function App() {
+  const [file, setFile] = useState(null);
+  const uploadRef = useRef();
+  const handleUpload = () => {
+    uploadRef.current.click();
+  }
+
+  //apiCall with Data...
+  useEffect(() => {
+    const apiCall = () => {
+      //call the api to upload
+      const formData = new FormData();
+      formData.append('file', file.name);
+      formData.append('file', file);
+
+      //call the function from api.js with formData
+    }
+    apiCall();
+  }, [file]);
+  
+
+  return (
+    <div className="container">
+      <h1>File Sharing App</h1>
+      <div>
+        <button onClick={() => {handleUpload()}}>Upload</button>
+        <input type="file" ref={uploadRef} style={{display:'none'}} onChange={(event) => setFile(event.target.files[0])}/>
+      </div>
+    </div>
+  )
+}
+
+export default App
